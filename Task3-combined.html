@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harshad Kitchen | Contemporary Fine Dining</title>
+  <meta name="description" content="Harshad Kitchen is a contemporary fine dining restaurant featuring innovative cuisine, elegant atmosphere, and memorable experiences.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Task3.css - Professional local business website styling */
+:root {
+  --bg: #faf7f1;
+  --surface: #ffffff;
+  --text: #0a0a0a;
+  --muted: #4a4a4a;
+  --accent: #d84315;
+  --accent-dark: #6b1f0b;
+  --accent-soft: #f7d7cf;
+  --accent-light: #fde8dd;
+  --border: rgba(0, 0, 0, 0.15);
+  --shadow: 0 24px 50px rgba(17, 17, 17, 0.08);
+  --shadow-warm: 0 20px 40px rgba(216, 67, 21, 0.2);
+  --radius: 24px;
+  --max-width: 1180px;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #faf7f1 0%, #fff5f0 15%, #fde8dd 30%, #f9f4f0 50%, #fff8f3 70%, #faf7f1 85%, #fef9f5 100%);
+  color: var(--text);
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(198, 93, 59, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(230, 140, 100, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  width: min(100% - 32px, var(--max-width));
+  margin: 0 auto;
+}
+
+.page-header,
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.page-header {
+  justify-content: space-between;
+  padding: 28px 0 22px;
+  border-bottom: 1px solid rgba(198, 93, 59, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 252, 250, 0.5) 100%);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand__mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d84315, #6b1f0b);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  box-shadow: 0 0 25px rgba(216, 67, 21, 0.5), 0 0 50px rgba(216, 67, 21, 0.25);
+  animation: glow-pulse 2.5s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.brand__mark:hover {
+  box-shadow: 0 0 40px rgba(216, 67, 21, 0.7), 0 0 80px rgba(216, 67, 21, 0.4);
+  transform: scale(1.08);
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(216, 67, 21, 0.5), 0 0 50px rgba(216, 67, 21, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(216, 67, 21, 0.7), 0 0 65px rgba(216, 67, 21, 0.35);
+  }
+}
+
+.brand__name {
+  display: grid;
+  gap: 2px;
+}
+
+.brand__name strong {
+  background: linear-gradient(135deg, #d84315 0%, #e75b42, #d84315 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.9rem;
+  letter-spacing: -0.8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  font-weight: 800;
+  transition: all 0.3s ease;
+}
+
+.brand:hover .brand__name strong {
+  letter-spacing: 0.5px;
+  filter: drop-shadow(0 0 8px rgba(198, 93, 59, 0.3));
+}
+
+.navbar {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.navbar__link {
+  color: #4a4a4a;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  position: relative;
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #d84315, #e75b42);
+  transition: width 0.3s ease;
+}
+
+.navbar__link:hover {
+  color: #d84315;
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  justify-content: center;
+  align-items: center;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr);
+  gap: 36px;
+  align-items: center;
+  padding: 36px 0 12px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, rgba(216, 67, 21, 0.18), rgba(216, 67, 21, 0.12));
+  border-radius: 999px;
+  font-size: 0.92rem;
+  color: #d84315;
+  max-width: max-content;
+  font-weight: 700;
+  border: 1.5px solid rgba(216, 67, 21, 0.35);
+  box-shadow: 0 6px 20px rgba(216, 67, 21, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.hero__eyebrow:hover {
+  background: linear-gradient(135deg, rgba(216, 67, 21, 0.22), rgba(216, 67, 21, 0.16));
+  box-shadow: 0 8px 25px rgba(216, 67, 21, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.hero__title {
+  margin: 20px 0 18px;
+  font-size: clamp(2.8rem, 4vw, 4.6rem);
+  line-height: 1.02;
+  background: linear-gradient(135deg, #0a0a0a 0%, #d84315 50%, #0a0a0a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.hero__copy {
+  max-width: 620px;
+  line-height: 1.75;
+  color: #3a3a3a;
+  font-weight: 500;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.btn,
+.btn--secondary {
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.btn {
+  background: linear-gradient(135deg, #d84315, #6b1f0b);
+  color: white;
+  box-shadow: 0 18px 35px rgba(216, 67, 21, 0.35), 0 0 20px rgba(216, 67, 21, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: left 0.4s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 45px rgba(216, 67, 21, 0.45), 0 0 30px rgba(216, 67, 21, 0.25);
+}
+
+.btn--secondary {
+  background: white;
+  color: var(--text);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  box-shadow: 0 8px 20px rgba(198, 93, 59, 0.1);
+}
+
+.btn--secondary:hover {
+  background: var(--accent-light);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 30px rgba(198, 93, 59, 0.2);
+}
+
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  border: 2px solid #d84315;
+  border-radius: 22px;
+  padding: 24px 22px;
+  box-shadow: 0 12px 30px rgba(216, 67, 21, 0.15), 0 4px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(216, 67, 21, 0.4), transparent);
+}
+
+.stat-card:hover {
+  box-shadow: 0 20px 40px rgba(216, 67, 21, 0.25), 0 8px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+  border-color: #d84315;
+  background: linear-gradient(135deg, #fffcf9 0%, #fef9f5 100%);
+}
+
+.stat-card__value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: #0a0a0a;
+}
+
+.stat-card__label {
+  color: #3a3a3a;
+  font-weight: 600;
+}
+
+.showcase {
+  display: grid;
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 32px;
+  box-shadow: 0 12px 32px rgba(17, 17, 17, 0.06), 0 4px 12px rgba(198, 93, 59, 0.08);
+  border: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(198, 93, 59, 0.05) 0%, transparent 70%);
+  transition: left 0.5s ease;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  box-shadow: 0 20px 50px rgba(17, 17, 17, 0.12), 0 8px 20px rgba(198, 93, 59, 0.15);
+  transform: translateY(-8px);
+  border-color: rgba(198, 93, 59, 0.15);
+}
+
+.card--highlight {
+  overflow: hidden;
+  min-height: 440px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.card__media {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #f9ede6 0%, #fff7f1 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.card__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 30%, rgba(198, 93, 59, 0.08), transparent 17%),
+    radial-gradient(circle at 80% 20%, rgba(198, 93, 59, 0.06), transparent 15%);
+}
+
+.card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.2));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card--highlight:hover .card__media::after {
+  opacity: 0;
+}
+
+.card__content {
+  padding: 28px;
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 18px;
+}
+
+.card__title h2 {
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+  margin: 0;
+  color: #0a0a0a;
+  font-weight: 800;
+}
+
+.card__text {
+  color: #3a3a3a;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.features-grid,
+.menu-grid,
+.testimonials {
+  display: grid;
+  gap: 20px;
+}
+
+.features-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  border-radius: 24px;
+  border: 1.5px solid var(--border);
+  padding: 26px;
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05), 0 2px 8px rgba(198, 93, 59, 0.06);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(198, 93, 59, 0.1), transparent);
+  transition: all 0.4s ease;
+}
+
+.feature:hover {
+  box-shadow: 0 18px 40px rgba(198, 93, 59, 0.15), 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-6px);
+  background: linear-gradient(135deg, #ffffff 0%, #fef5f0 100%);
+  border-color: rgba(198, 93, 59, 0.2);
+}
+
+.feature:hover::before {
+  right: -10px;
+  width: 120px;
+  height: 120px;
+}
+
+.feature__icon {
+  display: inline-flex;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(198, 93, 59, 0.15), rgba(198, 93, 59, 0.08));
+  color: var(--accent);
+  margin-bottom: 18px;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 16px rgba(198, 93, 59, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.feature:hover .feature__icon {
+  background: linear-gradient(135deg, rgba(198, 93, 59, 0.2), rgba(198, 93, 59, 0.12));
+  box-shadow: 0 8px 24px rgba(198, 93, 59, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.feature__title {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+}
+
+.feature__copy {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.menu-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.menu-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  border-radius: 28px;
+  padding: 26px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.05), 0 2px 8px rgba(198, 93, 59, 0.06);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(198, 93, 59, 0.3), transparent);
+}
+
+.menu-card:hover {
+  box-shadow: 0 18px 40px rgba(198, 93, 59, 0.15), 0 6px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-8px) scale(1.02);
+  background: linear-gradient(135deg, #ffffff 0%, #fef5f0 100%);
+  border-color: rgba(198, 93, 59, 0.2);
+}
+
+.menu-card__category {
+  color: #d84315;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.menu-card__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.menu-card__item:last-child {
+  margin-bottom: 0;
+}
+
+.menu-card__name {
+  font-weight: 800;
+  color: #0a0a0a;
+}
+
+.menu-card__price {
+  color: #d84315;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 18px 0 0;
+}
+
+.testimonials {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.testimonial {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 26px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.testimonial:hover {
+  box-shadow: var(--shadow-warm);
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #ffffff 0%, #fef5f0 100%);
+}
+
+.testimonial__quote {
+  margin: 0 0 18px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.testimonial__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.quote-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at top, rgba(179, 69, 45, 0.2), transparent 40%);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.quote-name {
+  font-weight: 700;
+}
+
+.quote-role {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 28px;
+}
+
+.contact-card,
+.booking-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  border-radius: 32px;
+  padding: 28px;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover,
+.booking-card:hover {
+  box-shadow: var(--shadow-warm);
+  transform: translateY(-4px);
+}
+
+.contact-card h3,
+.booking-card h3 {
+  margin-top: 0;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 16px;
+}
+
+.contact-item {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-item strong {
+  display: block;
+  font-weight: 700;
+}
+
+.booking-form {
+  display: grid;
+  gap: 16px;
+}
+
+.booking-form input,
+.booking-form textarea,
+.booking-form select {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: linear-gradient(135deg, #ffffff 0%, #fef9f5 100%);
+  color: var(--text);
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.booking-form input::placeholder,
+.booking-form textarea::placeholder {
+  color: var(--muted);
+}
+
+.booking-form input:focus,
+.booking-form textarea:focus,
+.booking-form select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(198, 93, 59, 0.15), 0 8px 24px rgba(198, 93, 59, 0.15);
+  background: linear-gradient(135deg, #fffcf9 0%, #fef9f5 100%);
+  transform: translateY(-2px);
+}
+
+.booking-form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.booking-form button {
+  width: fit-content;
+}
+
+.form-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer {
+  padding: 38px 0 26px;
+  color: var(--muted);
+}
+
+.footer__wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer__copyright {
+  display: grid;
+  gap: 8px;
+}
+
+.footer__links {
+  display: flex;
+  gap: 18px;
+}
+
+.footer__links a:hover {
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #ffe8dd, #ffd9cc);
+  border-radius: 999px;
+  color: #6b1f0b;
+  font-weight: 800;
+  border: 1.5px solid #d84315;
+  box-shadow: 0 6px 15px rgba(216, 67, 21, 0.18);
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(216, 67, 21, 0.28);
+}
+
+.menu-preview-img {
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(198, 93, 59, 0.2);
+  transition: transform 0.4s ease;
+  width: 100%;
+  height: auto;
+}
+
+.menu-preview-img:hover {
+  transform: scale(1.05);
+}
+
+.section-header-with-image {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.section-header-with-image > div:first-child {
+  flex: 1;
+}
+
+.section-header-with-image > div:last-child {
+  flex: 1;
+}
+
+.events-section {
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .hero,
+  .contact-grid,
+  .testimonials,
+  .menu-grid,
+  .features-grid,
+  .hero__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header-with-image {
+    flex-direction: column;
+  }
+
+  .hero {
+    padding-top: 18px;
+  }
+
+  .page-header {
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    display: none;
+    position: absolute;
+    inset: auto 20px 0 20px;
+    right: 0;
+    top: 82px;
+    flex-direction: column;
+    gap: 16px;
+    padding: 22px;
+    width: min(280px, calc(100% - 40px));
+    background: white;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .navbar.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-header,
+  .hero,
+  .contact-grid,
+  .footer__wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header,
+  .footer {
+    padding: 18px 0;
+  }
+
+  .hero__title {
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+  }
+
+  .card__content,
+  .contact-card,
+  .booking-card,
+  .feature,
+  .menu-card,
+  .testimonial {
+    padding: 22px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <a class="brand" href="#home">
+        <span class="brand__mark">H</span>
+        <span class="brand__name">
+          <strong>Harshad Kitchen</strong>
+          <span style="font-size:0.95rem;color:var(--muted);">Contemporary fine dining & private events</span>
+        </span>
+      </a>
+
+      <nav class="navbar" aria-label="Primary navigation">
+        <a class="navbar__link" href="#home">Home</a>
+        <a class="navbar__link" href="#menu">Menu</a>
+        <a class="navbar__link" href="#story">Our Story</a>
+        <a class="navbar__link" href="#events">Events</a>
+        <a class="navbar__link" href="#reservation">Reserve</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <span class="hero__eyebrow">Open daily 8am–10pm</span>
+          <h1 class="hero__title">A modern farm-to-table restaurant that feels like home.</h1>
+          <p class="hero__copy">Harshad Kitchen combines innovative culinary techniques, premium ingredients, and sophisticated ambiance to create unforgettable dining experiences for discerning guests.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#reservation">Book a table</a>
+            <a class="btn--secondary" href="#menu">See menu</a>
+          </div>
+
+          <div class="hero__stats">
+            <div class="stat-card">
+              <div class="stat-card__value">35+</div>
+              <div class="stat-card__label">Local growers partnered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">4.9⭐</div>
+              <div class="stat-card__label">Average guest rating</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__value">8</div>
+              <div class="stat-card__label">Events booked this week</div>
+            </div>
+          </div>
+        </div>
+
+        <article class="card card--highlight" aria-label="Featured dining experience">
+          <div class="card__media" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&h=600&fit=crop'); background-size: cover; background-position: center;"></div>
+          <div class="card__content">
+            <div class="card__title">
+              <h2>Chef specials made for every season</h2>
+              <span class="badge">Seasonal menu</span>
+            </div>
+            <p class="card__text">Explore chef-crafted plates that highlight local vegetables, sustainable seafood, and house-made pastries. Guests love our Sunday brunch and family-style tasting menus.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="showcase" id="menu">
+        <div class="card">
+          <div class="section-header-with-image">
+            <div style="flex: 1;">
+              <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop" alt="Fresh salad with vegetables" class="menu-preview-img">
+            </div>
+            <div class="card__content" style="flex: 1;">
+              <div class="section-header">
+                <div>
+                  <p style="font-weight:700;color:var(--accent);margin:0;">Menu highlights</p>
+                  <h2 style="margin:10px 0 0;">Fresh plates for every appetite</h2>
+                </div>
+                <p style="color:var(--muted);max-width:420px;">From seasonal salads to hearty mains, every dish supports our mission of local sourcing and thoughtful flavor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <article class="menu-card">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <span style="font-size: 1.8rem;">🥗</span>
+                <div class="menu-card__category" style="margin: 0;">Starters</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Roasted Beet Salad</div>
+                <div class="menu-card__price">$14</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Crispy Brussels Sprouts</div>
+                <div class="menu-card__price">$12</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Warm Goat Cheese Toast</div>
+                <div class="menu-card__price">$16</div>
+              </div>
+            </article>
+
+            <article class="menu-card">
+              <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                <span style="font-size: 1.8rem;">🍖</span>
+                <div class="menu-card__category" style="margin: 0;">Mains</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Pan-Seared Salmon</div>
+                <div class="menu-card__price">$26</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Heritage Pork Chop</div>
+                <div class="menu-card__price">$28</div>
+              </div>
+              <div class="menu-card__item">
+                <div class="menu-card__name">Mushroom Risotto</div>
+                <div class="menu-card__price">$22</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__content">
+            <div class="section-header">
+              <div>
+                <p style="font-weight:700;color:var(--accent);margin:0;">What makes us different</p>
+                <h2 style="margin:10px 0 0;">A dining experience designed to grow your business</h2>
+              </div>
+            </div>
+            <div class="features-grid">
+              <article class="feature">
+                <div class="feature__icon">🥕</div>
+                <h3 class="feature__title">Local sourcing</h3>
+                <p class="feature__copy">Highlight farm partners and seasonal ingredients to create trust and community support.</p>
+              </article>
+              <article class="feature">
+                <div class="feature__icon">🍷</div>
+                <h3 class="feature__title">Private events</h3>
+                <p class="feature__copy">Present special menus, catering, and group bookings with a dedicated page for event inquiries.</p>
+              </article>
+              <article class="feature">
+                <div class="feature__icon">📍</div>
+                <h3 class="feature__title">Easy reservations</h3>
+                <p class="feature__copy">Make booking accessible with a visible reservation form and contact details on every device.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="story">
+        <div class="card">
+          <div class="card__content">
+            <div class="section-header">
+              <div>
+                <h2>Crafted by neighbors for neighbors</h2>
+              </div>
+              <p style="color:var(--muted);max-width:420px;">Harshad Kitchen was founded with a vision to elevate contemporary dining through cutting-edge culinary artistry, impeccable service, and an atmosphere that inspires connection.</p>
+            </div>
+            <p class="card__text">Our team works with local farmers, artisanal bakers, and artisan producers to deliver fresh menus that change weekly. The website showcases the restaurant story, menus, and event options so visitors immediately understand the brand.</p>
+          </div>
+        </div>
+
+        <div class="card card--highlight">
+          <div class="card__media" style="background-image: url('https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&h=600&fit=crop'); background-size: cover; background-position: center;"></div>
+          <div class="card__content">
+            <div class="card__title">
+              <h2>Group dinners, private catering, and weekend brunches</h2>
+            </div>
+            <p class="card__text">A dedicated events page helps close more bookings by showing curated menus, sample packages, and a simple inquiry form for group reservations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="events">
+        <div class="card events-section">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;">
+            <div class="card__content">
+              <h2>Guest favorites</h2>
+              <p class="card__text">Our menu is built to delight regulars and welcome new diners with approachable flavors and polished comfort food.</p>
+              <div class="menu-grid" style="margin-top:24px;">
+                <article class="menu-card">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                    <span style="font-size: 1.6rem;">🥞</span>
+                    <div class="menu-card__category" style="margin: 0;">Brunch</div>
+                  </div>
+                  <div class="menu-card__item"><div class="menu-card__name">Dutch Baby Pancake</div><div class="menu-card__price">$18</div></div>
+                  <div class="menu-card__item"><div class="menu-card__name">Avocado Toast</div><div class="menu-card__price">$15</div></div>
+                  <div class="menu-card__item"><div class="menu-card__name">Bourbon French Toast</div><div class="menu-card__price">$16</div></div>
+                </article>
+                <article class="menu-card">
+                  <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+                    <span style="font-size: 1.6rem;">🍹</span>
+                    <div class="menu-card__category" style="margin: 0;">Cocktails</div>
+                  </div>
+                  <div class="menu-card__item"><div class="menu-card__name">Rosemary Gin Fizz</div><div class="menu-card__price">$12</div></div>
+                  <div class="menu-card__item"><div class="menu-card__name">Spiced Pear Mule</div><div class="menu-card__price">$13</div></div>
+                  <div class="menu-card__item"><div class="menu-card__name">Old Fashioned</div><div class="menu-card__price">$14</div></div>
+                </article>
+              </div>
+            </div>
+            <div style="border-radius: 28px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
+              <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=500&fit=crop" alt="Gourmet brunch and cocktails" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__content">
+            <h2>What guests are saying</h2>
+            <div class="testimonials">
+              <article class="testimonial">
+                <p class="testimonial__quote">“Every bite felt freshly prepared, and the service made our anniversary dinner feel effortless. The site made it simple to book and see the full menu before we arrived.”</p>
+                <div class="testimonial__meta">
+                  <span class="quote-avatar">A</span>
+                  <div>
+                    <div class="quote-name">Ava Rogers</div>
+                    <div class="quote-role">Local guest</div>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial">
+                <p class="testimonial__quote">“The brunch options were impressive and the reservation process was clear. We loved the neighborhood atmosphere and the fresh ingredients.”</p>
+                <div class="testimonial__meta">
+                  <span class="quote-avatar">S</span>
+                  <div>
+                    <div class="quote-name">Samir Patel</div>
+                    <div class="quote-role">Saturday brunch visitor</div>
+                  </div>
+                </div>
+              </article>
+              <article class="testimonial">
+                <p class="testimonial__quote">“The website made our private dinner event easy to book. The chef’s sampling menu was stunning and guests asked where we found such a great local venue.”</p>
+                <div class="testimonial__meta">
+                  <span class="quote-avatar">L</span>
+                  <div>
+                    <div class="quote-name">Lina Morris</div>
+                    <div class="quote-role">Event host</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="reservation">
+        <div class="contact-card">
+          <h3>Visit Harshad Kitchen</h3>
+          <p class="card__text">Located in the heart of the neighborhood with easy street parking and a relaxed dining room. Perfect for date nights, family dinners, and weekend catch-ups.</p>
+          <ul class="contact-list">
+            <li class="contact-item"><span class="label">Address</span><strong>132 Maple Street, Suite B</strong></li>
+            <li class="contact-item"><span class="label">Phone</span><strong>(555) 412-9890</strong></li>
+            <li class="contact-item"><span class="label">Hours</span><strong>Mon–Sun · 8am–10pm</strong></li>
+            <li class="contact-item"><span class="label">Email</span><strong>hello@harvesthearth.local</strong></li>
+          </ul>
+        </div>
+
+        <div class="booking-card">
+          <h3>Reserve a table</h3>
+          <p class="card__text">Send your booking details and we’ll confirm availability shortly.</p>
+          <form id="bookingForm" class="booking-form" aria-label="Reservation form">
+            <label>
+              <span class="label">Name</span>
+              <input type="text" name="name" required placeholder="Your name">
+            </label>
+            <label>
+              <span class="label">Phone</span>
+              <input type="tel" name="phone" required placeholder="(555) 123-4567">
+            </label>
+            <label>
+              <span class="label">Date</span>
+              <input type="date" name="date" required>
+            </label>
+            <label>
+              <span class="label">Guests</span>
+              <select name="guests" required>
+                <option value="">Select guests</option>
+                <option>2 guests</option>
+                <option>4 guests</option>
+                <option>6 guests</option>
+                <option>8 guests</option>
+              </select>
+            </label>
+            <label>
+              <span class="label">Special request</span>
+              <textarea name="message" placeholder="Birthday, seating preference, dietary notes"></textarea>
+            </label>
+            <button class="btn" type="submit">Send request</button>
+            <p id="bookingStatus" class="form-note" style="opacity:0;transition:opacity .25s ease;">&nbsp;</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__wrap">
+        <div class="footer__copyright">
+          <span><strong>Harshad Kitchen</strong></span>
+          <span>Designed to help your restaurant attract more local diners and event bookings.</span>
+        </div>
+        <div class="footer__links">
+          <a href="#home">Home</a>
+          <a href="#menu">Menu</a>
+          <a href="#reservation">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+const menuToggle = document.querySelector('.menu-toggle');
+const navbar = document.querySelector('.navbar');
+const bookingForm = document.getElementById('bookingForm');
+const bookingStatus = document.getElementById('bookingStatus');
+
+menuToggle?.addEventListener('click', () => {
+  navbar?.classList.toggle('open');
+});
+
+window.addEventListener('click', (event) => {
+  if (!navbar || !menuToggle) return;
+  if (!navbar.contains(event.target) && !menuToggle.contains(event.target)) {
+    navbar.classList.remove('open');
+  }
+});
+
+bookingForm?.addEventListener('submit', function (event) {
+  event.preventDefault();
+  bookingStatus.textContent = 'Checking availability...';
+  bookingStatus.style.opacity = '1';
+
+  setTimeout(() => {
+    bookingStatus.textContent = 'Thank you! Your reservation request is sent. We’ll confirm shortly.';
+    bookingForm.reset();
+  }, 900);
+});
+  </script>
+</body>
+</html>
